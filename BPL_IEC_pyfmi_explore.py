@@ -5,6 +5,8 @@
 # 2026-09-25 - Decrease the framework to what is necessary and move matlotlib and numpy to the other setup-file
 # 2026-09-25 - Change indentaiton from 3 spaces to 4 using black
 # 2026-10-24 - Added clean-up section at the end
+# 2026-12-08 - Adjusted clean-up list - added component_list_minimum
+# 2026-12-08 - Change to time_discrete_states
 # ------------------------------------------------------------------------------------------------------------------
 
 # -------------------------------------------------------------------------------------------------
@@ -990,60 +992,8 @@ def describe(name, decimals=3):
             "Ion exchange chromatorgraphy controlled with varying salt-concentration. The pH is kept constant."
         )
 
-    elif name in ["liquidphase", "media"]:
-        P = model.get("liquidphase.P")[0]
-        P_description = model.get_variable_description("liquidphase.P")
-        P_mw = model.get("liquidphase.mw[1]")[0]
-        A = model.get("liquidphase.A")[0]
-        A_description = model.get_variable_description("liquidphase.A")
-        A_mw = model.get("liquidphase.mw[2]")[0]
-        E = model.get("liquidphase.E")[0]
-        E_description = model.get_variable_description("liquidphase.E")
-        E_mw = model.get("liquidphase.mw[3]")[0]
-        PS = model.get("liquidphase.PS")[0]
-        PS_description = model.get_variable_description("liquidphase.PS")
-        PS_mw = model.get("liquidphase.mw[4]")[0]
-        AS = model.get("liquidphase.AS")[0]
-        AS_description = model.get_variable_description("liquidphase.AS")
-        AS_mw = model.get("liquidphase.mw[5]")[0]
-
-        print(
-            "Chromatography liquidphase (or mobilephase) substances included in the model"
-        )
-        print()
-        print(
-            P_description,
-            "                 - index = ",
-            P,
-            "- molecular weight = ",
-            P_mw,
-            "Da",
-        )
-        print(A_description, "      - index = ", A, "- molecular weight = ", A_mw, "Da")
-        print(
-            E_description,
-            "                     - index = ",
-            E,
-            "- molecular weight = ",
-            E_mw,
-            "Da",
-        )
-        print(
-            PS_description,
-            "           - index = ",
-            PS,
-            "- molecular weight = ",
-            PS_mw,
-            "Da",
-        )
-        print(AS_description, "- index = ", AS, "- molecular weight = ", AS_mw, "Da")
-        print()
-        print(
-            "Note that both proteins P and A as well as the salt-ion E is modelled to the same mobile phase volume."
-        )
-
     elif name in ["parts"]:
-        describe_parts(component_list_minimum)
+        describe_parts()
 
     elif name in ["MSL"]:
         describe_MSL()
@@ -1064,9 +1014,9 @@ FMU_explore_info()
 #------------------------------------------------------------------------------------------------------------------
 
 del parValue, parLocation, parCheck
-del model, fmu_model, fmu_process_diagram
+del fmu_model, fmu_process_diagram, component_list_minimum
 del MSL_usage, MSL_version, BPL_version
-del opts_std, simulationTime, timeDiscreteStates
+del opts_std, simulationTime, time_discrete_states
 del flag_type, flag_vendor
 del lines
 
