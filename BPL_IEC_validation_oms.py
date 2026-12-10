@@ -9,6 +9,7 @@
 # 2026-11-07 - Changed external_function profile() and the ref to sim_res['time'] to t and prefix Column_system
 # 2026-11-09 - Changed options to store just 512 data point per variable, similar as for pyfmi, fmpy
 # 2026-11-19 - Corrected options including now self.simulationTime instead of just simulationTime
+# 2026-12-10 - Change to time_discrete_states
 # ------------------------------------------------------------------------------------------------------------------
 
 # -------------------------------------------------------------------------------------------------
@@ -75,7 +76,7 @@ simulationTime = 100.0
 options = ['self.model.setLoggingInterval(self.simulationTime/550)']
 
 # Dictionary of time discrete states
-timeDiscreteStates = {}
+time_discrete_states = {}
 
 # Define a minimal compoent list of the model as a starting point for describe('parts')
 component_list_minimum = []
